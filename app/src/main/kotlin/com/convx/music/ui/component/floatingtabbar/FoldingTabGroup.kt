@@ -239,7 +239,9 @@ internal fun FoldingTabGroup(
             }
         }
         val slotLens: BackdropEffectScope.() -> Unit = {
-            val progress = dampedDragAnimation.pressProgress
+            // At rest the bass bulges the lens; under the finger it is fully open anyway.
+            val press = dampedDragAnimation.pressProgress
+            val progress = press + 0.6f * com.convx.music.playback.audio.SuionPulse.bass * (1f - press.coerceIn(0f, 1f))
             lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, chromaticAberration = true)
         }
         // While pressed the slot also refracts the bar's own surface, faded in so release doesn't pop.

@@ -3845,6 +3845,8 @@ class MusicService :
                                 djTail,
                                 djDelay,
                                 djAmbience,
+                                // Last, so the glass reacts to what is actually heard.
+                                com.convx.music.playback.audio.createSuionPulseProcessor(),
                             ),
                             SilenceSkippingAudioProcessor(2_000_000, 20_000, 256),
                             SonicAudioProcessor(),

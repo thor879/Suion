@@ -1,0 +1,57 @@
+name: Suion APK
+
+on:
+  push:
+    branches: [ 'suion' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Android only installs an update that is signed with the same key.
+      - name: Restore signing key
+        uses: actions/cache@v4
+        with:
+          path: app/keystore
+          key: suion-signing-key
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE }}
+        run: |
+          mkdir -p app/keystore ~/.android
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/keystore/release.keystore
+          elif [ ! -f app/keystore/release.keystore ]; then
+            keytool -genkeypair -keystore app/keystore/release.keystore -storepass suion-test -keypass suion-test \
+              -alias suion -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Suion"
+          fi
+
+      - name: Build APK
+        env:
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'suion-test' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'suion' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'suion-test' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleArm64FossRelease --no-configuration-cache --console=plain --warning-mode summary -x lint
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Suion
+          path: app/build/outputs/apk/arm64Foss/release/*.apk

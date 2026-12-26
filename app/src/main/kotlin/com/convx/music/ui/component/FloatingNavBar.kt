@@ -247,17 +247,19 @@ private fun AppFloatingNavBarChrome(
         { com.convx.music.ui.player.PlayerMorph.glassFrozen || backdropFrozen() }
     }
     val tabBarContentModifier = if (useGlass) {
-        Modifier.liquidGlass(
+        Modifier.suionSwell().liquidGlass(
             config = glassConfig,
             shape = NavBarShape,
             highlightAlpha = navHighlightAlpha,
             frozen = combinedBackdropFrozen,
             rimTintColor = rimTintColor,
             outerShadow = false,
-        )
+        ).suionShine(NavBarShape, selectedIconColor)
     } else {
         Modifier
     }
+
+    if (useGlass) SuionPulseDriver()
 
     val searchScreen = navigationItems.firstOrNull { it == Screens.Search }
     val tabScreens = remember(navigationItems) { navigationItems.filter { it != Screens.Search } }
