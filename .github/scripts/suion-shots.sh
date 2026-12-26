@@ -21,6 +21,7 @@ adb install -r -g app/build/outputs/apk/x86_64Foss/debug/*.apk
 LIMIT=40
 read -r W H < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr x ' ')
 echo "SIZE $W $H"
+adb shell wm size 720x1600; adb shell wm density 280; W=720; H=1600; sleep 3; shot launcher
 adb shell am start -n $P/$A; sleep 25; shot home; echo "UI home"; texts
 adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=dQw4w9WgXcQ" -n $P/$A; sleep 25; shot song; echo "UI song"; texts
 B=$(adb shell cat /sdcard/ui.xml | grep -oE 'content-desc="(Volume|Position)"' | head -1)

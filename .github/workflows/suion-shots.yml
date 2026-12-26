@@ -19,6 +19,13 @@ jobs:
   shots:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 35, gpu: lavapipe }
+          - { api: 33, gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,11 +54,11 @@ jobs:
       - name: Take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           ram-size: 3072M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: timeout -k 10 600 bash .github/scripts/suion-shots.sh || true
