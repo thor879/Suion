@@ -2,17 +2,23 @@
 # Opens a song and prints small screenshots into the job log.
 P=com.suion.music.debug
 A=com.convx.music.MainActivity
+# The software renderer is slow and animations never settle, so every call has a limit.
+LIMIT=40
+adb() { timeout -k 5 "$LIMIT" "$(type -P adb)" "$@" < /dev/null; }
 shot() {
+  echo "STEP $1 $(date +%T)"
   adb exec-out screencap -p > "$1.png"
   convert "$1.png" -resize 640x -quality 82 "$1.jpg"
   echo "SHOT $1 BEGIN"; base64 -w 200 "$1.jpg"; echo "SHOT $1 END"
 }
 texts() {
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
   adb shell cat /sdcard/ui.xml | grep -oE '(text|content-desc)="[^"]+"[^>]*bounds="[^"]+"' | sed -E 's/ .*bounds=/ /' | head -50
 }
 which convert > /dev/null || sudo apt-get install -y -qq imagemagick > /dev/null
+LIMIT=240
 adb install -r -g app/build/outputs/apk/x86_64Foss/debug/*.apk
+LIMIT=40
 read -r W H < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr x ' ')
 echo "SIZE $W $H"
 adb shell am start -n $P/$A; sleep 25; shot home; echo "UI home"; texts

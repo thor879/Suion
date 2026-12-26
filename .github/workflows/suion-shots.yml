@@ -18,6 +18,7 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,4 +54,4 @@ jobs:
           ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
-          script: bash .github/scripts/suion-shots.sh
+          script: timeout -k 10 600 bash .github/scripts/suion-shots.sh || true
