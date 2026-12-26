@@ -39,14 +39,18 @@ jobs:
             -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
           ./gradlew assembleX86_64FossDebug --no-configuration-cache --console=plain --warning-mode summary -x lint
+          ./gradlew --stop
+          pkill -f GradleDaemon || true
+          pkill -f KotlinCompileDaemon || true
+          free -m
       - name: Take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_7_pro
-          ram-size: 4096M
+          profile: pixel_6
+          ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: bash .github/scripts/suion-shots.sh
