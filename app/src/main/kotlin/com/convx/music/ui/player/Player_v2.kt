@@ -1799,12 +1799,13 @@ private fun PlayerV2Content(
                         modifier = Modifier.weight(1f),
                         pages = listOf(
                             { tint ->
-                                SymbolIcon(symbol = sf("music.note"), contentDescription = "Cover", size = 22.dp, tint = tint)
+                                SymbolIcon(symbol = sf("music.note"), contentDescription = "Cover", size = 22.dp, tint = tint, chrome = 0f)
                             },
                             { tint ->
                                 PlayerGlyph(
                                     slot = PlayerIconSlot.V2_LYRICS,
                                     fallbackSymbol = sf("quote.bubble"),
+                                    plain = true,
                                     size = 22.dp,
                                     tint = tint,
                                     contentDescription = "Lyrics",
@@ -1814,6 +1815,7 @@ private fun PlayerV2Content(
                                 PlayerGlyph(
                                     slot = PlayerIconSlot.V2_QUEUE,
                                     fallbackSymbol = sf("list.bullet"),
+                                    plain = true,
                                     size = 22.dp,
                                     tint = tint,
                                     contentDescription = "Queue",
@@ -1843,6 +1845,7 @@ private fun PlayerV2Content(
                                 symbol = sf(audioDeviceIcons.symbol(output.name, output.type)),
                                 bounceOnEnter = true,
                                 bounceOnChange = true,
+                                chrome = 0f,
                                 contentDescription = audioDeviceNames.displayName(output.name),
                                 size = 22.dp,
                                 tint = adaptivePrimary,
@@ -1856,6 +1859,7 @@ private fun PlayerV2Content(
                             PlayerGlyph(
                                 slot = PlayerIconSlot.V2_VOLUME_DOWN,
                                 fallbackSymbol = sf("airplayaudio"),
+                                plain = true,
                                 tint = adaptivePrimary,
                                 size = 21.dp,
                                 contentDescription = "Speaker",

@@ -21,7 +21,7 @@ adb install -r -g app/build/outputs/apk/x86_64Foss/debug/*.apk
 LIMIT=40
 read -r W H < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr x ' ')
 echo "SIZE $W $H"
-adb shell wm size 720x1600; adb shell wm density 280; W=720; H=1600; sleep 3; shot launcher
+adb shell wm size 720x1600; adb shell wm density 280; W=720; H=1600; sleep 3
 adb shell am start -n $P/$A; sleep 25; shot home; echo "UI home"; texts
 adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=dQw4w9WgXcQ" -n $P/$A; sleep 25; shot song; echo "UI song"; texts
 B=$(adb shell cat /sdcard/ui.xml | grep -oE 'content-desc="(Volume|Position)"' | head -1)
@@ -32,9 +32,10 @@ if [ -n "$b" ]; then
   set -- $b; Y=$((($2+$4)/2))
   adb shell input swipe $(($1+($3-$1)/3)) $Y $(($1+($3-$1)*2/3)) $Y 5000 & sleep 3.2; shot slider; wait
 fi
-for t in Lyrics Queue; do
+for t in Lyrics Queue Cover; do
   b=$(adb shell cat /sdcard/ui.xml | grep -oE "content-desc=\"$t\"[^>]*bounds=\"[^\"]+\"" | tail -1 | grep -oE 'bounds="[^"]+"' | grep -oE '[0-9]+' | tr '\n' ' ')
   if [ -n "$b" ]; then set -- $b; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 2; shot "$t"; fi
 done
+sleep 3; shot rest
 adb logcat -d -s AndroidRuntime:E | tail -40
 exit 0

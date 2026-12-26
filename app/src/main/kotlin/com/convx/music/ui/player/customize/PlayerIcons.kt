@@ -292,6 +292,8 @@ fun PlayerGlyph(
     contentDescription: String? = null,
     size: androidx.compose.ui.unit.Dp = 22.dp,
     bounce: Boolean = false,
+    /** Keeps [tint] as it is instead of blending the symbol into the artwork. */
+    plain: Boolean = false,
 ) {
     val resolved = if (slot != null) rememberPlayerIcon(slot).takeIf { it.isCustom } else null
     if (resolved != null) {
@@ -312,7 +314,7 @@ fun PlayerGlyph(
                 tint = tint,
                 bounceOnTouch = bounce,
                 // Black is the DstOut cut-out of an active tab disc: it must stay a plain mask.
-                chrome = if (tint == androidx.compose.ui.graphics.Color.Black) 0f else com.convx.music.ui.utils.MenuIconChrome,
+                chrome = if (plain || tint == androidx.compose.ui.graphics.Color.Black) 0f else com.convx.music.ui.utils.MenuIconChrome,
             )
         }
     }

@@ -341,7 +341,8 @@ internal fun SuionPageBar(
             surfaceBackdrop = surface,
             tabsCount = pages.size,
             accentColor = ink,
-            containerColor = Color.Transparent,
+            // Fades out while the slot opens into a lens.
+            containerColor = ink.copy(alpha = 0.16f),
             height = height,
         ) {
             pages.forEachIndexed { index, glyph ->

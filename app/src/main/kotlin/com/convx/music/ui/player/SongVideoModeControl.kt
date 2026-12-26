@@ -49,9 +49,14 @@ internal fun SongVideoModeControl(watchingVideo: Boolean, color: Color, onSelect
                 contentAlignment = Alignment.Center,
             ) {
                 if (selected) {
-                    Box(Modifier.matchParentSize().vibrantChrome().background(VibrantChromeInk, CircleShape))
+                    Box(Modifier.matchParentSize().background(color.copy(alpha = 0.92f), CircleShape))
                 }
-                Text(stringResource(label), color = color, fontSize = 13.sp)
+                Text(
+                    stringResource(label),
+                    // The filled half carries the opposite ink, so both labels stay readable.
+                    color = if (!selected) color else if (color.red + color.green + color.blue > 1.5f) Color(0xFF1C1C1E) else Color.White,
+                    fontSize = 13.sp,
+                )
             }
         }
     }
