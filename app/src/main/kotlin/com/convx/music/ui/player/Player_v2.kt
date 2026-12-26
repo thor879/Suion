@@ -241,6 +241,7 @@ private fun PlayerV2Content(
     val context = androidx.compose.ui.platform.LocalContext.current
 
     val playerConnection = LocalPlayerConnection.current ?: return
+    if (!state.isCollapsed) com.convx.music.ui.component.SuionPulseDriver()
     val ui = rememberPlayerUiState(playerConnection)
     val mediaMetadata by ui.mediaMetadata
     val videoLookup by ui.rememberVideoStreamLookup()
@@ -1616,33 +1617,30 @@ private fun PlayerV2Content(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(30.dp)) // Space between the timeline and transport controls.
+                    Spacer(modifier = Modifier.height(26.dp)) // Space between the timeline and transport controls.
 
                     Row(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .widthIn(max = 302.dp) // 292pt glyph frame + 2x5: 61pt targets centred on 51pt glyphs
-                            .fillMaxWidth()
-                            .flamingoChrome(additiveChrome)
-                            .graphicsLayer { if (additiveChrome) alpha = AdditiveChromeContentAlpha },
+                            .fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         val previousInteraction = remember { MutableInteractionSource() }
-                        IconButton(
+                        com.convx.music.ui.component.SuionGlassButton(
                             onClick = { if (!isListenTogetherGuest && canSkipPrevious) playerConnection.requestSkip(forward = false) },
                             enabled = !isListenTogetherGuest && canSkipPrevious,
                             interactionSource = previousInteraction,
-                            modifier = Modifier
-                                .size(61.dp)
-                                .transportPressDisc(previousInteraction, adaptivePrimary.copy(alpha = 0.16f))
-                                .alpha(if (isListenTogetherGuest || !canSkipPrevious) 0.4f else 1f)
+                            size = 62.dp,
+                            ink = adaptivePrimary,
+                            backdrop = LocalAppBackdrop.current,
                         ) {
                             PlayerGlyph(
                                 slot = PlayerIconSlot.V2_PREVIOUS,
                                 fallback = R.drawable.flamingo_rewind,
                                 tint = adaptivePrimary,
-                                modifier = Modifier.size(44.dp).skipGlyphPress(previousInteraction, direction = -1f),
+                                modifier = Modifier.size(34.dp).skipGlyphPress(previousInteraction, direction = -1f),
                                 contentDescription = "Previous",
                             )
                         }
@@ -1650,7 +1648,7 @@ private fun PlayerV2Content(
                         Spacer(modifier = Modifier.weight(1f))
 
                         val playInteraction = remember { MutableInteractionSource() }
-                        IconButton(
+                        com.convx.music.ui.component.SuionGlassButton(
                             onClick = {
                                 if (isListenTogetherGuest) {
                                     playerConnection.toggleMute()
@@ -1659,9 +1657,10 @@ private fun PlayerV2Content(
                                 }
                             },
                             interactionSource = playInteraction,
-                            modifier = Modifier
-                                .size(72.dp)
-                                .transportPressDisc(playInteraction, adaptivePrimary.copy(alpha = 0.16f))
+                            size = 80.dp,
+                            ink = adaptivePrimary,
+                            backdrop = LocalAppBackdrop.current,
+                            reactsToBass = true,
                         ) {
                             if (isListenTogetherGuest) {
                                 SymbolIcon(symbol = if (isMuted) sf("speaker.slash.fill") else sf("speaker.wave.3.fill"), contentDescription = if (isMuted) "Unmute" else "Mute", size = 38.5.dp, tint = adaptivePrimary)
@@ -1674,8 +1673,8 @@ private fun PlayerV2Content(
                                     playFallback = R.drawable.flamingo_play,
                                     pauseFallback = R.drawable.flamingo_pause,
                                     tint = adaptivePrimary,
-                                    playSize = 44.dp,
-                                    pauseSize = 44.dp,
+                                    playSize = 40.dp,
+                                    pauseSize = 40.dp,
                                     playDescription = "Play",
                                     pauseDescription = "Pause",
                                 )
@@ -1685,26 +1684,25 @@ private fun PlayerV2Content(
                         Spacer(modifier = Modifier.weight(1f))
 
                         val nextInteraction = remember { MutableInteractionSource() }
-                        IconButton(
+                        com.convx.music.ui.component.SuionGlassButton(
                             onClick = { if (!isListenTogetherGuest && canSkipNext) playerConnection.requestSkip(forward = true) },
                             enabled = !isListenTogetherGuest && canSkipNext,
                             interactionSource = nextInteraction,
-                            modifier = Modifier
-                                .size(61.dp)
-                                .transportPressDisc(nextInteraction, adaptivePrimary.copy(alpha = 0.16f))
-                                .alpha(if (isListenTogetherGuest || !canSkipNext) 0.4f else 1f)
+                            size = 62.dp,
+                            ink = adaptivePrimary,
+                            backdrop = LocalAppBackdrop.current,
                         ) {
                             PlayerGlyph(
                                 slot = PlayerIconSlot.V2_NEXT,
                                 fallback = R.drawable.flamingo_fforward,
                                 tint = adaptivePrimary,
-                                modifier = Modifier.size(44.dp).skipGlyphPress(nextInteraction, direction = 1f),
+                                modifier = Modifier.size(34.dp).skipGlyphPress(nextInteraction, direction = 1f),
                                 contentDescription = "Next",
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(23.dp)) // Leave room for the volume control's touch target.
+                    Spacer(modifier = Modifier.height(19.dp)) // Leave room for the volume control's touch target.
 
                     // Fade the volume slider behind menus without removing its layout space.
                     val volumeCovered = menuState.isVisible || bottomSheetPageState.isVisible
@@ -1721,52 +1719,34 @@ private fun PlayerV2Content(
                             .graphicsLayer { alpha = volumeAlpha }
                             // Keep the row's layout space when hidden so DIY stickers do not jump.
                             .alpha(if (hideVolumeBar) 0f else 1f)
-                            .then(if (hideVolumeBar) Modifier.clearAndSetSemantics {} else Modifier)
-                            .flamingoChrome(additiveChrome, bleed = 8.dp)
-                            .graphicsLayer { if (additiveChrome) alpha = AdditiveChromeContentAlpha },
+                            .then(if (hideVolumeBar) Modifier.clearAndSetSemantics {} else Modifier),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        val volumeInteraction = remember { MutableInteractionSource() }
-                        val volumeDragged by volumeInteraction.collectIsDraggedAsState()
-                        val volumePressed by volumeInteraction.collectIsPressedAsState()
-                        val volumeActive = volumeDragged || volumePressed
+                        var volumeActive by remember { mutableStateOf(false) }
                         var dragVolume by remember { mutableFloatStateOf(animatedVolume) }
                         LaunchedEffect(animatedVolume) { if (!volumeActive) dragVolume = animatedVolume }
                         val shownVolume = if (volumeActive) dragVolume else animatedVolume
-                        val volumeTrackHeight by animateDpAsState(
-                            targetValue = if (volumeActive) 14.dp else 10.dp,
-                            animationSpec = spring(dampingRatio = 0.7f, stiffness = 600f),
-                            label = "v2VolumeTrackHeight",
-                        )
                         // The glyphs keep their slot size while the track grows; scaling them clipped the row edges.
                         PlayerQuietVolumeGlyph(
                             level = shownVolume,
                             tint = adaptivePrimary,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Slider(
-                            value = shownVolume,
+                        com.convx.music.ui.component.SuionSlider(
+                            value = { if (volumeActive) dragVolume else animatedVolume },
                             onValueChange = { newValue ->
+                                volumeActive = true
                                 dragVolume = newValue
                                 systemVolume = newValue
                                 val targetVolume = (newValue * maxSystemVolume).toInt()
                                 audioManager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, targetVolume, 0)
                             },
+                            onValueChangeFinished = { volumeActive = false },
+                            ink = adaptivePrimary,
+                            backdrop = LocalAppBackdrop.current,
+                            label = "Volume",
                             modifier = Modifier.weight(1f),
                             enabled = !hideVolumeBar,
-                            interactionSource = volumeInteraction,
-                            thumb = { Spacer(Modifier.size(0.dp)) },
-                            track = { sliderState ->
-                                PlayerSliderTrack(
-                                    sliderState = sliderState,
-                                    colors = SliderDefaults.colors(
-                                        activeTrackColor = adaptivePrimary.copy(alpha = 0.7f),
-                                        inactiveTrackColor = adaptivePrimary.copy(alpha = 0.15f),
-                                    ),
-                                    trackHeight = volumeTrackHeight,
-                                    showAutomix = false,
-                                )
-                            },
                         )
                         Spacer(Modifier.width(8.dp))
                         PlayerVolumeGlyph(
@@ -1803,36 +1783,47 @@ private fun PlayerV2Content(
                         // Account for the volume row's touch target and the bottom navigation inset.
                         // The utility icons sit on the screen's thirds; only the volume
                         // slider uses the 32dp content gutter above.
-                        .padding(top = 12.dp, bottom = bottomBarPad),
+                        .padding(horizontal = 32.dp)
+                        .padding(top = 8.dp, bottom = bottomBarPad),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                // Use a lighter tint for icons over the vibrant artwork.
-                val bottomTint = if (additiveChrome) adaptivePrimary.copy(alpha = 0.62f) else adaptiveSecondary
-                // Chrome is applied per tab, not on the whole row: an additive layer would turn the selected
-                // tab's dark glyph into a hole.
-                val tabChrome = Modifier
-                    .flamingoChrome(additiveChrome)
-                    .graphicsLayer { if (additiveChrome) alpha = AdditiveChromeContentAlpha }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                val isLyricsActive = playerState == PlayerInternalState.LYRICS
-                IconButton(
-                    onClick = { playerState = if (isLyricsActive) PlayerInternalState.COVER else PlayerInternalState.LYRICS }
+                val pageBackdrop = LocalAppBackdrop.current
+                CompositionLocalProvider(
+                    com.convx.music.ui.component.LocalSampledChromeDark provides additiveChrome,
                 ) {
-                    V2TabGlyph(active = isLyricsActive, tint = bottomTint, chrome = tabChrome) { m, c ->
-                        PlayerGlyph(
-                            slot = PlayerIconSlot.V2_LYRICS,
-                            fallbackSymbol = sf("quote.bubble"),
-                            size = 24.dp,
-                            bounce = true,
-                            tint = c,
-                            modifier = m,
-                            contentDescription = "Lyrics",
-                        )
-                    }
+                    com.convx.music.ui.component.SuionPageBar(
+                        selected = playerState.ordinal,
+                        onSelect = { playerState = PlayerInternalState.entries[it] },
+                        ink = adaptivePrimary,
+                        backdrop = pageBackdrop,
+                        modifier = Modifier.weight(1f),
+                        pages = listOf(
+                            { tint ->
+                                SymbolIcon(symbol = sf("music.note"), contentDescription = "Cover", size = 22.dp, tint = tint)
+                            },
+                            { tint ->
+                                PlayerGlyph(
+                                    slot = PlayerIconSlot.V2_LYRICS,
+                                    fallbackSymbol = sf("quote.bubble"),
+                                    size = 22.dp,
+                                    tint = tint,
+                                    contentDescription = "Lyrics",
+                                )
+                            },
+                            { tint ->
+                                PlayerGlyph(
+                                    slot = PlayerIconSlot.V2_QUEUE,
+                                    fallbackSymbol = sf("list.bullet"),
+                                    size = 22.dp,
+                                    tint = tint,
+                                    contentDescription = "Queue",
+                                )
+                            },
+                        ),
+                    )
                 }
-                }
-
-                Box(Modifier.weight(1f).then(tabChrome), contentAlignment = Alignment.Center) {
+                Spacer(Modifier.width(10.dp))
+                Box(contentAlignment = Alignment.Center) {
                     if (showRoutePopover) V2RoutePopover(
                         onDismiss = { showRoutePopover = false },
                         title = textMetadata?.title.orEmpty(),
@@ -1840,63 +1831,37 @@ private fun PlayerV2Content(
                         artworkUrl = artworkMetadata?.thumbnailUrl,
                         onMore = { showAudioDeviceBottomSheet = true },
                     )
-                    if (audioOutput != null) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            IconButton(
-                                onClick = { showRoutePopover = true },
-                                modifier = Modifier.background(Color.Transparent, RoundedCornerShape(12.dp))
-                            ) {
-                                SymbolIcon(symbol = sf(audioDeviceIcons.symbol(audioOutput?.name, audioOutput?.type)), bounceOnEnter = true, bounceOnChange = true, bounceOnTouch = true, contentDescription = "Audio Device", size = 22.dp, tint = bottomTint)
-                            }
-                            Text(
-                                text = audioDeviceNames.displayName(audioOutput?.name),
-                                style = AppTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
-                                color = bottomTint,
-                                maxLines = 1,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                modifier = Modifier.widthIn(max = 110.dp)
+                    val output = audioOutput
+                    com.convx.music.ui.component.SuionGlassButton(
+                        onClick = { showRoutePopover = true },
+                        size = 56.dp,
+                        ink = adaptivePrimary,
+                        backdrop = pageBackdrop,
+                    ) {
+                        if (output != null) {
+                            SymbolIcon(
+                                symbol = sf(audioDeviceIcons.symbol(output.name, output.type)),
+                                bounceOnEnter = true,
+                                bounceOnChange = true,
+                                contentDescription = audioDeviceNames.displayName(output.name),
+                                size = 22.dp,
+                                tint = adaptivePrimary,
                             )
-                        }
-                    } else if (BuildConfig.CAST_AVAILABLE && enableGoogleCast) {
-                        CastButton(
-                            modifier = Modifier.size(48.dp),
-                            tintColor = bottomTint,
-                        )
-                    } else {
-                        IconButton(
-                            onClick = { showRoutePopover = true },
-                            modifier = Modifier.background(Color.Transparent, RoundedCornerShape(12.dp))
-                        ) {
+                        } else if (BuildConfig.CAST_AVAILABLE && enableGoogleCast) {
+                            CastButton(
+                                modifier = Modifier.size(48.dp),
+                                tintColor = adaptivePrimary,
+                            )
+                        } else {
                             PlayerGlyph(
                                 slot = PlayerIconSlot.V2_VOLUME_DOWN,
                                 fallbackSymbol = sf("airplayaudio"),
-                                tint = bottomTint,
-                                modifier = Modifier.size(22.dp),
-                                size = 20.dp,
+                                tint = adaptivePrimary,
+                                size = 21.dp,
                                 contentDescription = "Speaker",
                             )
                         }
                     }
-                }
-
-                val isQueueActive = playerState == PlayerInternalState.QUEUE
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                IconButton(
-                    onClick = { playerState = if (isQueueActive) PlayerInternalState.COVER else PlayerInternalState.QUEUE }
-                ) {
-                    V2TabGlyph(active = isQueueActive, tint = bottomTint, chrome = tabChrome) { m, c ->
-                        PlayerGlyph(
-                            slot = PlayerIconSlot.V2_QUEUE,
-                            fallbackSymbol = sf("list.bullet"),
-                            size = 24.dp,
-                            bounce = true,
-                            tint = c,
-                            modifier = m,
-                            contentDescription = "Queue",
-                        )
-                    }
-                }
                 }
                 }
             }
@@ -1930,40 +1895,26 @@ private fun V2SeekSection(
     playerConnection: PlayerConnection,
     onOpenQualitySettings: () -> Unit,
 ) {
-    val trackInteractionSource = remember { MutableInteractionSource() }
-    val isTrackDragged by trackInteractionSource.collectIsDraggedAsState()
-    val isTrackPressed by trackInteractionSource.collectIsPressedAsState()
-    val trackHeight by animateDpAsState(
-        targetValue = if (isTrackDragged || isTrackPressed) 12.dp else 7.dp,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "trackScale",
-    )
+    var scrubbing by remember { mutableStateOf(false) }
     val duration = durationProvider().coerceAtLeast(0)
     // Keep a 23dp visual slot while the Slider retains its 48dp touch target.
     Box(Modifier.fillMaxWidth().height(23.dp), contentAlignment = Alignment.Center) {
-    Slider(
-        value = positionProvider().coerceIn(0, duration.coerceAtLeast(1)).toFloat(),
-        valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
-        onValueChange = { if (enabled) onScrub(it.toLong()) },
-        onValueChangeFinished = { if (enabled) onScrubEnd() },
-        enabled = enabled && duration > 0,
-        interactionSource = trackInteractionSource,
-        thumb = { Spacer(modifier = Modifier.size(0.dp)) },
-        track = { sliderState ->
-            PlayerSliderTrack(
-                sliderState = sliderState,
-                trackHeight = trackHeight,
-                colors = PlayerSliderColors.getSliderColors(
-                    activeColor = activeColor,
-                    inactiveAlpha = if (additiveChrome) 0.05f else 0.3f,
-                ),
-                modifier = Modifier.flamingoChrome(additiveChrome).graphicsLayer {
-                    if (additiveChrome) alpha = 0.45f
-                },
-            )
-        },
-        modifier = Modifier.fillMaxWidth().requiredHeight(48.dp),
-    )
+        com.convx.music.ui.component.SuionSlider(
+            value = { positionProvider().toFloat() / durationProvider().coerceAtLeast(1) },
+            onValueChange = {
+                scrubbing = true
+                onScrub((it * durationProvider()).toLong())
+            },
+            onValueChangeFinished = {
+                scrubbing = false
+                onScrubEnd()
+            },
+            ink = activeColor,
+            backdrop = LocalAppBackdrop.current,
+            label = "Position",
+            enabled = enabled && duration > 0,
+            modifier = Modifier.requiredHeight(48.dp),
+        )
     }
     // Keep the quality badge centered between elapsed and remaining time.
     val ink = timeColor
@@ -1975,7 +1926,7 @@ private fun V2SeekSection(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        V2TimeText({ elapsedPlaybackSeconds(positionProvider()) }, prefix = "", color = ink, modifier = timeModifier, animate = isTrackDragged || isTrackPressed)
+        V2TimeText({ elapsedPlaybackSeconds(positionProvider()) }, prefix = "", color = ink, modifier = timeModifier, animate = scrubbing)
         AudioQualityBadge(
             playerConnection,
             activeColor,
@@ -1987,7 +1938,7 @@ private fun V2SeekSection(
             prefix = "-",
             color = ink,
             modifier = timeModifier,
-            animate = isTrackDragged || isTrackPressed,
+            animate = scrubbing,
         )
     }
 }
@@ -2329,30 +2280,6 @@ private const val FlamingoTimeAlpha = 0.3f
  * secondary text already carries its own opacity and must not be dimmed twice.
  */
 private const val AdditiveChromeContentAlpha = 1f
-
-/** Shows a translucent disc while pressed, then fades it after release. */
-@Composable
-private fun Modifier.transportPressDisc(
-    interactionSource: MutableInteractionSource,
-    color: androidx.compose.ui.graphics.Color,
-): Modifier {
-    val pressed by interactionSource.collectIsPressedAsState()
-    val disc by animateFloatAsState(
-        targetValue = if (pressed) 1f else 0f,
-            // Apply press feedback immediately, then ease it away after release.
-        animationSpec = if (pressed) tween(60) else spring(dampingRatio = 1f, stiffness = 260f),
-        label = "transportDisc",
-    )
-    return drawBehind {
-        if (disc > 0f) {
-            drawCircle(
-                color = color,
-                radius = size.minDimension / 2f * (0.85f + 0.15f * disc),
-                alpha = disc,
-            )
-        }
-    }
-}
 
 /**
  * Play/pause glyph under the finger: shrinks toward 0.2x over ~200ms while held; on release
