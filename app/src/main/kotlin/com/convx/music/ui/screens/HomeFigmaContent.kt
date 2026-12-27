@@ -221,7 +221,7 @@ internal fun HomeSignInCard(onGetStarted: () -> Unit, onDismiss: () -> Unit, mod
             .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            SymbolIcon(symbol = sf("SFMusicNote"), contentDescription = null, size = 44.dp, modifier = Modifier.padding(top = 8.dp).padding(6.dp), tint = colors.systemRed)
+            SymbolIcon(symbol = sf("SFMusicNote"), contentDescription = null, size = 44.dp, modifier = Modifier.padding(top = 8.dp).padding(6.dp), tint = colors.accent)
             Text(
                 text = stringResource(R.string.home_sign_in_card_body),
                 fontSize = 15.sp,

@@ -25,6 +25,7 @@ class GlassScreenChrome internal constructor(
     val backdrop: LayerBackdrop,
     val hazeState: HazeState,
     private val freeze: com.convx.music.ui.component.backdrop.backdrops.BackdropFreeze,
+    private val page: Modifier,
 ) {
     // Reuse the scrolling content's frozen state to avoid re-running its effects on every scroll frame.
     val frozen: () -> Boolean get() = freeze.frozen
@@ -40,6 +41,8 @@ class GlassScreenChrome internal constructor(
         .graphicsLayer()
         .layerBackdrop(backdrop, frozen = freeze.frozen)
         .graphicsLayer()
+        // Recorded with the content: the capture's own fill would otherwise cover the page picture.
+        .then(page)
 }
 
 @Composable
@@ -56,5 +59,6 @@ fun rememberGlassScreenChrome(background: Color): GlassScreenChrome {
         }
     )
     val hazeState = remember { HazeState() }
-    return remember(backdrop, hazeState, freeze) { GlassScreenChrome(backdrop, hazeState, freeze) }
+    val page = Modifier.suionWater(background)
+    return remember(backdrop, hazeState, freeze, background) { GlassScreenChrome(backdrop, hazeState, freeze, page) }
 }

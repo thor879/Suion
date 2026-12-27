@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens.search
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.utils.openSearchResults
 
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -221,7 +222,7 @@ fun SearchScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(colors.systemBackground),
+            .suionWater(colors.systemBackground),
     ) {
         if (!searching) {
             // Frosted strip under the status bar once tiles scroll up into it.
@@ -256,7 +257,7 @@ fun SearchScreen(
                     )
                 }
                 Box(Modifier.weight(1f)
-                    .layerBackdrop(searchBackdrop)) {
+                    .layerBackdrop(searchBackdrop).suionWater(pageColor)) {
                     when (navSearch.searchSource) {
                         SearchSource.LOCAL -> LocalSearchScreen(
                             query = navSearch.query.text,

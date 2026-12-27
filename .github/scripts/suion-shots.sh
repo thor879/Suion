@@ -32,10 +32,11 @@ adb root; sleep 4; adb shell cmd uimode night yes
 adb shell am start -n $P/com.convx.music.WelcomeActivity --ez FORCE_SHOW true; sleep 14; shot welcome
 adb shell am start -n $P/$A; sleep 22; shot home
 for s in Radio Library Explore Search; do tap "$s"; sleep 6; shot "$s"; done
+adb shell am force-stop $P; adb shell am start -n $P/$A; sleep 14; tap Library; sleep 3; tap Playlists; sleep 5; shot playlists
 adb shell am force-stop $P; adb shell am start -n $P/$A; sleep 14; tap Account || tap Settings; sleep 5; shot settings
 adb shell cmd uimode night no; sleep 4; shot settings-light
 adb shell am force-stop $P; adb shell am start -n $P/$A; sleep 16; shot home-light; tap Search; sleep 6; shot search-light
 adb shell cmd uimode night yes; sleep 2
-adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=dQw4w9WgXcQ" -n $P/$A; sleep 20; shot mini
+adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/watch?v=dQw4w9WgXcQ" -n $P/$A; sleep 20; shot mini; tap "Never Gonna Give You Up"; sleep 6; shot player
 adb logcat -d -s AndroidRuntime:E | tail -40
 exit 0

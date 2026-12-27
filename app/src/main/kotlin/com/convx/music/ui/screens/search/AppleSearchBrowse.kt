@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens.search
 
+import androidx.compose.ui.draw.drawWithContent
 import com.convx.music.ui.component.aeroGloss
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -200,6 +201,11 @@ internal fun CategoryTile(
                     .graphicsLayer {
                         compositingStrategy = CompositingStrategy.Offscreen
                         blendMode = BlendMode.Multiply
+                    }
+                    // White is neutral under Multiply, so the photo melts into the tile colour.
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(Brush.horizontalGradient(0f to Color.White, 0.5f to Color.White.copy(alpha = 0f), endX = size.width))
                     },
             )
             // Lifts the duotone's highlights back toward the tile colour.

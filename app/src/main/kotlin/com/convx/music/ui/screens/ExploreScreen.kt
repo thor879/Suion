@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.utils.plusStart
 import com.convx.music.ui.utils.bleedStart
 import androidx.compose.foundation.lazy.LazyRow
@@ -200,7 +201,7 @@ fun ExploreScreen(
     ) { card() }
 
     // The activity owns the shared title and frosted top bar.
-    Box(Modifier.fillMaxSize().background(colors.systemBackground)) {
+    Box(Modifier.fillMaxSize().suionWater(colors.systemBackground)) {
     androidx.compose.foundation.lazy.LazyColumn(
         modifier = Modifier
             .fillMaxSize(),

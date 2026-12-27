@@ -5,6 +5,8 @@
 
 package com.convx.music.ui.screens.library.apple
 
+import com.convx.music.ui.component.suionTop
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.utils.sharedArtworkSource
 
 import com.convx.music.ui.component.sf
@@ -179,7 +181,7 @@ internal fun AppleSubpage(
     Box(
         Modifier
             .fillMaxSize()
-            .background(colors.systemBackground),
+            .background(suionTop(colors.systemBackground)),
     ) {
         LazyColumn(
             state = state,
@@ -188,7 +190,8 @@ internal fun AppleSubpage(
                 .graphicsLayer()
                 .layerBackdrop(pageBackdrop)
                 .graphicsLayer()
-                .hazeSource(haze),
+                .hazeSource(haze)
+                .suionWater(pageColor),
             // The side inset is padding, not a narrower list, so rows scroll under the side bar.
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = sideInset,

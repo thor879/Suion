@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.ios.component.AppleContextMenu
 import com.convx.music.ui.ios.component.IosGlyph
 import com.convx.music.ui.ios.component.IosMenuItem
@@ -520,7 +521,7 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .background(pageBackground)
+                        .suionWater(pageBackground)
                 )
                 HomeImageBackground(contentLoaded = homePage != null)
                 if (!hasCustomHomeBackground()) {

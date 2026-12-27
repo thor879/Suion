@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens.library.apple
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.component.sf
 import android.content.Intent
 import androidx.compose.foundation.Canvas
@@ -181,7 +182,7 @@ fun AppleLibraryScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(colors.systemBackground),
+            .suionWater(colors.systemBackground),
         contentPadding = pageInsets,
     ) {
         // Reference: 13pt between the large title and the first row.
