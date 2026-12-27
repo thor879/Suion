@@ -4,6 +4,7 @@
  */
 package com.convx.music.ui.screens.library
 
+import com.convx.music.ui.component.suionWater
 import androidx.compose.foundation.background
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.component.SymbolIcon
@@ -141,7 +142,7 @@ fun LocalSongsScreen(
     val currentSongs by androidx.compose.runtime.rememberUpdatedState(sortedSongs)
 
     // This tab has no page behind it in local mode, so it paints its own light or dark background.
-    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colorScheme.background)) {
+    Box(modifier = Modifier.fillMaxSize().suionWater(AppTheme.colorScheme.background)) {
         LazyColumn(
             state = lazyListState,
             modifier = Modifier.fillMaxSize().hazeSource(hazeState),

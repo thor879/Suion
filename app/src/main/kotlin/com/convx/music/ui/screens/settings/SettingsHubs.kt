@@ -5,6 +5,8 @@
 
 package com.convx.music.ui.screens.settings
 
+import com.convx.music.ui.component.aeroGloss
+import com.convx.music.ui.component.suionPane
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -339,7 +341,7 @@ fun SettingsLinkCard(
             Modifier
                 .fillMaxWidth()
                 .clip(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius))
-                .background(IosTheme.colors.secondarySystemGroupedBackground),
+                .suionPane(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius)),
         ) {
             links.forEachIndexed { i, link ->
                 if (i > 0) HorizontalDivider(
@@ -368,7 +370,8 @@ fun SettingsLinkRow(link: SettingsLink, trailing: String?, selected: Boolean, on
             Modifier
                 .size(30.dp)
                 .clip(ContinuousRoundedRectangle(7.dp))
-                .background(link.tint(IosTheme.colors)),
+                .background(link.tint(IosTheme.colors))
+                .aeroGloss(ContinuousRoundedRectangle(7.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(painterResource(link.icon), null, tint = Color.White, modifier = Modifier.size(18.dp))

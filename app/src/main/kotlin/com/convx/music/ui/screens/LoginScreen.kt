@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.suionWater
 import android.annotation.SuppressLint
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
@@ -97,7 +98,7 @@ fun LoginScreen(
     // Keep Chromium's hardware surface out of Haze captures; repeated capture can blank or
     // flicker the sign-in page.
     Column(
-        modifier = Modifier.fillMaxSize().background(AppTheme.colorScheme.background),
+        modifier = Modifier.fillMaxSize().suionWater(AppTheme.colorScheme.background),
     ) {
         FrostedTopBar(
             title = stringResource(R.string.login),

@@ -1,5 +1,6 @@
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.component.sf
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -167,7 +168,7 @@ fun RadioScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(IosTheme.colors.systemBackground),
+            .suionWater(IosTheme.colors.systemBackground),
     ) {
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = RadioCardMinWidth),
@@ -194,19 +195,25 @@ fun RadioScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp),
                     ) {
-                        IosGlyph(sf("SFDotRadiowavesLeftAndRight"),
-                            IosTheme.colors.secondaryLabel,
-                            34.dp,
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(R.drawable.suion_drop),
+                            contentDescription = null,
+                            modifier = Modifier.height(150.dp),
                         )
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(26.dp))
                         Text(
                             text = stringResource(R.string.radio_empty_history),
                             style = AppTheme.typography.bodyLarge,
                             color = IosTheme.colors.secondaryLabel,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         )
-                        TextButton(onClick = { navController.navigate(Screens.Search.route) }) {
-                            Text(stringResource(R.string.search))
-                        }
+                        Spacer(Modifier.height(20.dp))
+                        com.convx.music.ui.ios.component.IosButton(
+                            title = stringResource(R.string.search),
+                            onClick = { navController.navigate(Screens.Search.route) },
+                            style = com.convx.music.ui.ios.component.IosButtonStyle.BorderedProminent,
+                            controlSize = com.convx.music.ui.ios.foundation.IosControlSize.ExtraLarge,
+                        )
                     }
                 }
                 else -> {

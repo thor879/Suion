@@ -168,7 +168,7 @@ fun OnlineSearchScreen(
                     if (viewState.history.isNotEmpty()) {
                         Text(text = stringResource(R.string.clear_recent_searches),
                             style = SfStyle(17.sp, 22.sp, tracking = (-0.51).sp),
-                            color = Color(0xFFFA233A),
+                            color = com.convx.music.ui.ios.foundation.IosTheme.tint,
                             modifier = Modifier.iosRowPress(onClick = {
                                 viewModel.clearHistory()
                             }))

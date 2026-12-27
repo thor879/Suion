@@ -78,7 +78,7 @@ class CrashActivity : ComponentActivity() {
             setContent {
                 val darkTheme = isSystemInDarkTheme()
                 // Recovery must not read the preference store that may have caused the crash.
-                IosTheme(darkTheme = darkTheme, accent = Color(0xFFFA233B)) {
+                IosTheme(darkTheme = darkTheme, accent = com.convx.music.ui.theme.DefaultThemeColor) {
                     CrashScreen(
                         crashLog = crashLog,
                         onClose = { finishAffinity() },

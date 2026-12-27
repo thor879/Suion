@@ -5,6 +5,7 @@
 
 package com.convx.music
 
+import com.convx.music.ui.component.suionWater
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Build
@@ -934,6 +935,8 @@ internal fun AppRootContent(
                                     .nestedScroll(backdropFreezeConnection)
                                     .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection)
                                     .nestedScroll(floatingNavBarScrollConnection)
+                                    // After the recording modifiers, so the glass bar refracts the water too.
+                                    .suionWater(if (pureBlack) Color.Black else AppTheme.colorScheme.background)
                             ) {
                                 AppNavHost(
                                 navController = navController,
@@ -970,7 +973,6 @@ internal fun AppRootContent(
                             )
                         }
 
-                        com.convx.music.ui.component.DonationPromptHost()
                         // Keep full-screen tools clear of the rail overlay.
 
                         if (showRail && !isSettingsRoute && currentRoute != "ambient_mode") {

@@ -4,7 +4,8 @@ on:
   push:
     branches: [ 'suion' ]
     paths:
-      - 'app/src/main/kotlin/**'
+      - 'app/src/main/**'
+      - 'core/**'
       - '.github/workflows/suion-shots.yml'
       - '.github/scripts/suion-shots.sh'
 
@@ -59,4 +60,4 @@ jobs:
           ram-size: 3072M
           emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           disable-animations: false
-          script: timeout -k 10 600 bash .github/scripts/suion-shots.sh || true
+          script: timeout -k 10 780 bash .github/scripts/suion-shots.sh || true

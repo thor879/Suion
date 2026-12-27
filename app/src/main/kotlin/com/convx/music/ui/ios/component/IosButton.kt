@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.ios.component
 
+import com.convx.music.ui.component.aeroGloss
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -138,7 +139,7 @@ fun IosButton(
     val surface = when (style) {
         IosButtonStyle.Plain, IosButtonStyle.Borderless -> Modifier
         IosButtonStyle.Bordered -> Modifier.clip(shape).background(colors.secondarySystemFill)
-        IosButtonStyle.BorderedProminent -> Modifier.clip(shape).background(resolvedTint)
+        IosButtonStyle.BorderedProminent -> Modifier.clip(shape).background(resolvedTint).aeroGloss(shape, strength = 0.7f)
         IosButtonStyle.Glass -> Modifier.iosGlass(
             shape = shape,
             style = IosGlassStyle.Regular,

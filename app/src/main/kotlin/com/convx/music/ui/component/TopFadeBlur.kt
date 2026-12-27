@@ -112,7 +112,7 @@ fun TopFadeBlur(
             preferPerformance = true,
         )
     }
-    val scrim = remember(scrimColor) { scrimBrush(scrimColor) }
+    val scrim = remember(scrimColor) { scrimBrush(suionTop(scrimColor)) }
     val sideFade = if (startFade > 0.dp) {
         Modifier
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
@@ -136,13 +136,13 @@ fun TopFadeBlur(
         if (blurStyle == TopBarBlurStyle.SINGLE_PASS && backdrop != null &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         ) {
-            DirectTopFadeBlur(backdrop, pageColor, scrimColor, height, solid, Modifier.graphicsLayer())
+            DirectTopFadeBlur(backdrop, suionTop(pageColor), suionTop(scrimColor), height, solid, Modifier.graphicsLayer())
         } else {
             Box(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer()
-                    .hazeEffect(state = hazeState, style = HazeMaterials.ultraThin(pageColor)) {
+                    .hazeEffect(state = hazeState, style = HazeMaterials.ultraThin(suionTop(pageColor))) {
                         // Haze takes a progressive ramp or a mask, not both: setting both draws nothing.
                         if (blurStyle == TopBarBlurStyle.HAZE_PROGRESSIVE) {
                             progressive = progressiveBlur

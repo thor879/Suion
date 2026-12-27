@@ -75,7 +75,7 @@ data class IosColors(
     val onAccent: Color get() = Color.White
 }
 
-fun lightIosColors(accent: Color = ConvxDesignTokens.Colors.AccentRed): IosColors = IosColors(
+fun lightIosColors(accent: Color = ConvxDesignTokens.Colors.Accent): IosColors = IosColors(
     isDark = false,
     systemRed = Color(0xFFFF3B30),
     systemOrange = Color(0xFFFF9500),
@@ -95,27 +95,27 @@ fun lightIosColors(accent: Color = ConvxDesignTokens.Colors.AccentRed): IosColor
     systemGray4 = Color(0xFFD1D1D6),
     systemGray5 = Color(0xFFE5E5EA),
     systemGray6 = Color(0xFFF2F2F7),
-    label = Color(0xFF000000),
-    secondaryLabel = Color(0x993C3C43),
-    tertiaryLabel = Color(0x4D3C3C43),
+    label = Color(0xFF06222F),
+    secondaryLabel = Color(0xB3123A4D),
+    tertiaryLabel = Color(0x66123A4D),
     quaternaryLabel = Color(0x2E3C3C43),
     placeholderText = Color(0x4D3C3C43),
     systemFill = Color(0x33787880),
     secondarySystemFill = Color(0x28787880),
     tertiarySystemFill = Color(0x1E767680),
     quaternarySystemFill = Color(0x14747480),
-    separator = Color(0x493C3C43),
+    separator = Color(0x33124A66),
     opaqueSeparator = Color(0xFFC6C6C8),
-    systemBackground = Color(0xFFFFFFFF),
-    secondarySystemBackground = Color(0xFFF2F2F7),
+    systemBackground = ConvxDesignTokens.Colors.BackgroundLight,
+    secondarySystemBackground = Color(0xFFEAF7FD),
     tertiarySystemBackground = Color(0xFFFFFFFF),
-    systemGroupedBackground = Color(0xFFF2F2F7),
+    systemGroupedBackground = ConvxDesignTokens.Colors.BackgroundLight,
     secondarySystemGroupedBackground = Color(0xFFFFFFFF),
-    tertiarySystemGroupedBackground = Color(0xFFF2F2F7),
+    tertiarySystemGroupedBackground = Color(0xFFE3F4FB),
     accent = accent,
 )
 
-fun darkIosColors(accent: Color = ConvxDesignTokens.Colors.AccentRed): IosColors = IosColors(
+fun darkIosColors(accent: Color = ConvxDesignTokens.Colors.Accent): IosColors = IosColors(
     isDark = true,
     systemRed = Color(0xFFFF453A),
     systemOrange = Color(0xFFFF9F0A),
@@ -133,11 +133,11 @@ fun darkIosColors(accent: Color = ConvxDesignTokens.Colors.AccentRed): IosColors
     systemGray2 = Color(0xFF636366),
     systemGray3 = Color(0xFF48484A),
     systemGray4 = Color(0xFF3A3A3C),
-    systemGray5 = Color(0xFF2C2C2E),
-    systemGray6 = Color(0xFF1C1C1E),
+    systemGray5 = Color(0xFF14475F),
+    systemGray6 = ConvxDesignTokens.Colors.Card,
     label = Color(0xFFFFFFFF),
     // Keep dark secondary labels at 70% opacity for readability.
-    secondaryLabel = Color(0xB3EBEBF5),
+    secondaryLabel = Color(0xB8D9F1FB),
     tertiaryLabel = Color(0x4DEBEBF5),
     quaternaryLabel = Color(0x2EEBEBF5),
     placeholderText = Color(0x4DEBEBF5),
@@ -145,14 +145,13 @@ fun darkIosColors(accent: Color = ConvxDesignTokens.Colors.AccentRed): IosColors
     secondarySystemFill = Color(0x51787880),
     tertiarySystemFill = Color(0x3D767680),
     quaternarySystemFill = Color(0x2E767680),
-    separator = Color(0x99545458),
-    opaqueSeparator = Color(0xFF38383A),
-    // Dark system backgrounds use true black.
-    systemBackground = Color(0xFF000000),
-    secondarySystemBackground = Color(0xFF1C1C1E),
-    tertiarySystemBackground = Color(0xFF2C2C2E),
-    systemGroupedBackground = Color(0xFF000000),
-    secondarySystemGroupedBackground = Color(0xFF1C1C1E),
-    tertiarySystemGroupedBackground = Color(0xFF2C2C2E),
+    separator = Color(0x4D8FD3EE),
+    opaqueSeparator = Color(0xFF1B4C64),
+    systemBackground = ConvxDesignTokens.Colors.Background,
+    secondarySystemBackground = ConvxDesignTokens.Colors.Card,
+    tertiarySystemBackground = ConvxDesignTokens.Colors.CardSecondary,
+    systemGroupedBackground = ConvxDesignTokens.Colors.Background,
+    secondarySystemGroupedBackground = ConvxDesignTokens.Colors.Card,
+    tertiarySystemGroupedBackground = ConvxDesignTokens.Colors.CardSecondary,
     accent = accent,
 )

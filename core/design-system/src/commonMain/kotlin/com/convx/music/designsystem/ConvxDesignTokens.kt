@@ -7,12 +7,14 @@ import androidx.compose.ui.unit.sp
 /** Brand, layout, type, and glass defaults shared by Convx clients. */
 object ConvxDesignTokens {
     object Colors {
-        val AccentRed = Color(0xFFFA2D48)
-        val Background = Color(0xFF121212)
-        val BackgroundElevated = Color(0xFF1A1A1A)
-        val Card = Color(0xFF1C1C1E)
-        val CardSecondary = Color(0xFF2C2C2E)
-        val SecondaryLabel = Color(0xFFA1A1AA)
+        val Accent = Color(0xFF12A0DC)
+        /** Deep water; [BackgroundLight] is the shallow one. Pages paint a picture over exactly these two. */
+        val Background = Color(0xFF03141F)
+        val BackgroundLight = Color(0xFFD4EFFA)
+        val BackgroundElevated = Color(0xFF08263A)
+        val Card = Color(0xFF0C3249)
+        val CardSecondary = Color(0xFF14475F)
+        val SecondaryLabel = Color(0xFF9FC3D3)
     }
 
     object Metrics {

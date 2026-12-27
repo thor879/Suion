@@ -67,7 +67,7 @@ fun ConvxMusicClientShell(
                 Row(
                     modifier = Modifier
                         .background(
-                            color = if (accountActionEnabled) ConvxDesignTokens.Colors.AccentRed
+                            color = if (accountActionEnabled) ConvxDesignTokens.Colors.Accent
                             else ConvxDesignTokens.Colors.CardSecondary,
                             shape = RoundedCornerShape(18.dp),
                         )

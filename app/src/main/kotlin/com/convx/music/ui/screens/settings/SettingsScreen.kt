@@ -5,6 +5,9 @@
 
 package com.convx.music.ui.screens.settings
 
+import com.convx.music.ui.component.aeroGloss
+import com.convx.music.ui.component.suionPane
+import com.convx.music.ui.component.suionWater
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -127,7 +130,7 @@ fun SettingsScreen(
     var selectedHubId by rememberSaveable { mutableStateOf(SettingsHubs.player.id) }
     val searchEntries = rememberSearchEntries()
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(IosTheme.colors.systemGroupedBackground)) {
+    BoxWithConstraints(Modifier.fillMaxSize().suionWater(IosTheme.colors.systemGroupedBackground)) {
         val split = maxWidth >= SplitWidth
         val trailing: (SettingsLink) -> String? = { if (it == updateLink && updateAvailable) "1" else null }
 
@@ -273,14 +276,14 @@ private fun LocalOnlyRow() {
         Modifier
             .fillMaxWidth()
             .clip(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius))
-            .background(IosTheme.colors.secondarySystemGroupedBackground)
+            .suionPane(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius))
             .clickable { setLocalOnly(!localOnly) }
             .defaultMinSize(minHeight = 56.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(30.dp).clip(ContinuousRoundedRectangle(7.dp)).background(IosTheme.colors.systemOrange),
+            Modifier.size(30.dp).clip(ContinuousRoundedRectangle(7.dp)).background(IosTheme.colors.systemOrange).aeroGloss(ContinuousRoundedRectangle(7.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(painterResource(R.drawable.music_note), null, tint = Color.White, modifier = Modifier.size(18.dp))
@@ -305,7 +308,7 @@ private fun ProfileCard(accountName: String, accountImageUrl: String?, onClick: 
         Modifier
             .fillMaxWidth()
             .clip(ContinuousRoundedRectangle(20.dp))
-            .background(IosTheme.colors.secondarySystemGroupedBackground)
+            .suionPane(ContinuousRoundedRectangle(20.dp))
             .iosRowPress(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

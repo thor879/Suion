@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.component.SymbolIcon
 import android.content.Context
@@ -262,7 +263,7 @@ fun ListenTogetherScreen(
         state = lazyListState,
         modifier = chrome.contentModifier()
             .fillMaxSize()
-            .background(AppTheme.colorScheme.background)
+            .suionWater(AppTheme.colorScheme.background)
             .imePadding(),
         contentPadding = PaddingValues(
             // Include the side-panel inset so content clears the floating side bar
@@ -832,7 +833,7 @@ private fun MemberAvatar(
                 .size(46.dp)
                 // A filled ring lets overlapping avatars blend into the surface.
                 .clip(CircleShape)
-                .background(AppTheme.colorScheme.background)
+                .suionWater(AppTheme.colorScheme.background)
                 .padding(2.dp)
                 .clip(CircleShape)
                 .background(tint)
@@ -851,7 +852,7 @@ private fun MemberAvatar(
                 modifier = Modifier
                     .size(16.dp)
                     .clip(CircleShape)
-                    .background(AppTheme.colorScheme.background),
+                    .suionWater(AppTheme.colorScheme.background),
                 contentAlignment = Alignment.Center
             ) {
                 SymbolIcon(symbol = sf("star.fill"), contentDescription = null, size = 11.dp, tint = AppTheme.colorScheme.primary)

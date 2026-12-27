@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens.search
 
+import com.convx.music.ui.component.aeroGloss
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -212,6 +213,7 @@ internal fun CategoryTile(
                 .fillMaxSize()
                 .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.28f))),
         )
+        Box(Modifier.fillMaxSize().aeroGloss(shape, strength = 0.55f))
         Text(
             text = title,
             style = SfStyle(15.sp, 20.sp, FontWeight.SemiBold, (-0.23).sp),

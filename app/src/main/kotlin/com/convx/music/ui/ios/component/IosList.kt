@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.ios.component
 
+import com.convx.music.ui.component.suionWater
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -177,7 +178,7 @@ fun IosList(
     LazyColumn(
         modifier = modifier
             .fillMaxWidth()
-            .background(background),
+            .suionWater(background),
         state = state,
         contentPadding = contentPadding,
     ) {
@@ -249,7 +250,7 @@ private fun IosListRowContainer(
     val rowBackground = when {
         rowStyle.background.isSpecified -> rowStyle.background
         style == IosListStyle.Plain || style == IosListStyle.Grouped -> colors.systemBackground
-        else -> colors.secondarySystemGroupedBackground
+        else -> colors.secondarySystemGroupedBackground.copy(alpha = 0.7f)
     }
 
     val insets = rowStyle.insets

@@ -49,7 +49,7 @@ private fun settingsLargeTitle(title: String): @Composable () -> Unit = {
         text = title,
         style = IosTheme.typography.largeTitle,
         color = IosTheme.colors.label,
-        modifier = Modifier.padding(start = 20.dp, top = 24.dp, bottom = 14.dp),
+        modifier = Modifier.padding(start = 20.dp, top = 40.dp, bottom = 14.dp),
     )
 }
 

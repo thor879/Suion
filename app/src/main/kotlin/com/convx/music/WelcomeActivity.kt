@@ -2,6 +2,8 @@
 
 package com.convx.music
 
+import com.convx.music.ui.component.aeroGloss
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.component.SymbolIcon
 import android.Manifest
@@ -307,7 +309,7 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
                         color = AppTheme.colorScheme.onBackground
                     )
                     Text(
-                        text = stringResource(com.convx.music.R.string.app_name).uppercase(),
+                        text = stringResource(com.convx.music.R.string.app_name),
                         fontFamily = GoogleSansFlex,
                         fontWeight = FontWeight.Bold,
                         fontSize = 48.sp,
@@ -315,7 +317,7 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
                         lineHeight = 56.sp
                     )
 
-                    val flavorSuffix = if (BuildConfig.FLAVOR.contains("gms", ignoreCase = true)) "Gms Edition" else "Foss Edition"
+                    val flavorSuffix = stringResource(com.convx.music.R.string.based_on_convx)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(start = 2.dp)
@@ -349,8 +351,8 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        RotatingShapeContainer(
-                            modifier = Modifier.size(280.dp)
+                        FloatingDrop(
+                            modifier = Modifier.height(260.dp)
                         )
 
                         Spacer(modifier = Modifier.height(32.dp))
@@ -507,7 +509,7 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Convx is open-source and depends on community support to grow. Your help makes a difference!",
+                        text = "Suion is built on Convx, an open source music app. If you enjoy it, you can support the people behind Convx here.",
                         style = AppTheme.typography.bodyLarge.copy(
                             fontFamily = GoogleSansFlex
                         ),
@@ -721,7 +723,7 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
     }
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().suionWater(AppTheme.colorScheme.background),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -885,42 +887,24 @@ fun WelcomePagerScreen(onFinished: () -> Unit) {
     }
 }
 
+/** The Suion drop, floating as if it were still falling. */
 @Composable
-fun RotatingShapeContainer(modifier: Modifier = Modifier) {
-    val infiniteTransition = rememberInfiniteTransition(label = "shapeRotation")
-    val rotation by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
+fun FloatingDrop(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "drop")
+    val lift by transition.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(20000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
+            animation = tween(2600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "rotation"
+        label = "dropLift",
     )
-
-    val primaryColor = AppTheme.colorScheme.primary
-    val backgroundColor = AppTheme.colorScheme.background
-
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            painter = painterResource(id = com.convx.music.R.drawable.ic_ten_sided_cookie),
-            contentDescription = null,
-            tint = primaryColor,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { rotationZ = rotation }
-        )
-
-        Icon(
-            painter = painterResource(com.convx.music.R.drawable.convx_logo),
-            contentDescription = null,
-            modifier = Modifier.size(150.dp),
-            tint = backgroundColor
-        )
-    }
+    androidx.compose.foundation.Image(
+        painter = painterResource(com.convx.music.R.drawable.suion_drop),
+        contentDescription = null,
+        modifier = modifier.graphicsLayer { translationY = lift * 8.dp.toPx() },
+    )
 }
 
 @Composable
@@ -1012,7 +996,7 @@ fun PermissionCard(
                     color = iconColor,
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(modifier = Modifier.fillMaxSize().aeroGloss(RoundedCornerShape(12.dp), strength = 0.8f), contentAlignment = Alignment.Center) {
                         Icon(
                             painter = icon,
                             contentDescription = null,
@@ -1066,7 +1050,7 @@ fun FeatureCard(
                     color = iconColor,
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(modifier = Modifier.fillMaxSize().aeroGloss(RoundedCornerShape(12.dp), strength = 0.8f), contentAlignment = Alignment.Center) {
                         Icon(
                             painter = icon,
                             contentDescription = null,
@@ -1110,7 +1094,7 @@ fun WelcomeExpressiveButton(
         interactionSource = interactionSource
     ) {
         Box(
-            modifier = Modifier.fillMaxSize(),
+            modifier = if (isOutlined) Modifier.fillMaxSize() else Modifier.fillMaxSize().aeroGloss(CircleShape, strength = 0.7f),
             contentAlignment = Alignment.Center
         ) {
             Text(

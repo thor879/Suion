@@ -373,7 +373,7 @@ private fun AppFloatingNavBarChrome(
                     val tint = if (isSelected) selectedIconColor else unselectedIconColor
                     if (name != null) {
                         // Headroom: the bounce scales the glyph up, so it is drawn at 80% inside the slot.
-                        Box(Modifier.size(screen.glyphSize()), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
                             SymbolIcon(
                                 symbol = sf(name),
                                 contentDescription = stringResource(screen.titleId),

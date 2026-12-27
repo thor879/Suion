@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
  * Apple Music design tokens — single source of truth for colors, shapes, motion, and contrast helpers.
  */
 object AppleTokens {
-    val AccentRed = ConvxDesignTokens.Colors.AccentRed
+    val Accent = ConvxDesignTokens.Colors.Accent
 
     // Surfaces — Apple-style soft dark greys, not pure black (pure black is an OLED opt-in via PureBlack).
     val Bg = ConvxDesignTokens.Colors.Background

@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens
 
+import com.convx.music.ui.component.aeroGloss
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.component.SymbolIcon
 import com.convx.music.ui.utils.appTopBarWindowInsets
@@ -255,6 +256,7 @@ fun MoodAndGenresButton(
             .height(MoodAndGenresButtonHeight)
             .clip(RoundedCornerShape(12.dp))
             .background(backgroundColor)
+            .aeroGloss(RoundedCornerShape(12.dp), strength = 0.4f)
             .bounceClick(onClick = onClick)
             .padding(horizontal = 16.dp),
     ) {

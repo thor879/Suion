@@ -5,6 +5,7 @@
 
 package com.convx.music.ui.screens.search
 
+import com.convx.music.ui.component.suionWater
 import com.convx.music.ui.component.sf
 import com.convx.music.ui.component.SymbolIcon
 import androidx.compose.ui.res.painterResource
@@ -281,7 +282,7 @@ fun OnlineSearchResult(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppTheme.colorScheme.background)
+            .suionWater(AppTheme.colorScheme.background)
     ) {
         if (hasCustomHomeBackground()) {
             // Matches Home/Library: the user's own picture, not this screen's

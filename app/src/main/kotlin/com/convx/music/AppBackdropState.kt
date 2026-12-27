@@ -48,7 +48,7 @@ fun rememberAppBackdropState(
     currentRoute: String?,
     floatingNavBarScrollConnection: FloatingTabBarScrollConnection,
 ): AppBackdropState {
-    val baseBg = if (pureBlack) Color.Black else AppTheme.colorScheme.surfaceContainer
+    val baseBg = if (pureBlack) Color.Black else AppTheme.colorScheme.background
 
     // Keep this draw lambda stable; changing it makes the backdrop record again.
     val appBackdrop = rememberLayerBackdrop(

@@ -72,15 +72,15 @@ fun ScreenChromeBox(
             // a page that paints nothing shows the app background through the
             // blur's own tint, which is what makes a top strip read as a
             // different colour from the rest of the screen.
-            .background(pageColor),
+            .background(suionTop(pageColor)),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 // Inside the source, so the blur samples a filled canvas rather
                 // than transparency at the top of the page.
-                .background(pageColor)
-                .then(chrome.screenModifier()),
+                .then(chrome.screenModifier())
+                .suionWater(pageColor),
             content = content,
         )
 

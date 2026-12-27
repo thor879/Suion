@@ -98,7 +98,7 @@ fun PlaybackEqualizerSheet(
                 }
 
                 errorMessage?.let { message ->
-                    CupertinoText(message, color = ConvxDesignTokens.Colors.AccentRed, fontSize = 13.sp)
+                    CupertinoText(message, color = ConvxDesignTokens.Colors.Accent, fontSize = 13.sp)
                 }
 
                 Row(
@@ -164,7 +164,7 @@ private fun EqualizerPresetChip(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) ConvxDesignTokens.Colors.AccentRed else CupertinoTheme.colorScheme.tertiarySystemGroupedBackground)
+            .background(if (selected) ConvxDesignTokens.Colors.Accent else CupertinoTheme.colorScheme.tertiarySystemGroupedBackground)
             .semantics {
                 contentDescription = "${preset.title} equalizer preset${if (selected) ", selected" else ""}"
                 role = Role.Button

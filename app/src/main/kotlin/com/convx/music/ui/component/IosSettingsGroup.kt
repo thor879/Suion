@@ -73,7 +73,7 @@ fun IosSettingsGroup(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius))
-                .background(colors.secondarySystemGroupedBackground)
+                .suionPane(ContinuousRoundedRectangle(IosMetrics.GroupedCornerRadius))
         ) {
             items.forEachIndexed { index, item ->
                 if (index > 0) {
@@ -166,7 +166,8 @@ private fun IosSettingsIconTile(icon: Painter, item: IosSettingsItem) {
                             item.isHighlighted -> IosTheme.tint
                             else -> IosTheme.tint.copy(alpha = 0.9f)
                         }
-                    ),
+                    )
+                    .aeroGloss(item.iconShape ?: ContinuousRoundedRectangle(IosMetrics.IconTileRadius)),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
