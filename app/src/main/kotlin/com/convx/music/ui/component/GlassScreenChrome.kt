@@ -51,7 +51,7 @@ fun rememberGlassScreenChrome(background: Color): GlassScreenChrome {
         // onto a transparent canvas and the blur reads as part-transparent /
         // ghosted instead of solid frosted content.
         onDraw = remember(background) {
-            val bg = suionTop(background)
+            val bg = suionTop(background);
             { drawRect(bg); drawContent() }
         }
     )
